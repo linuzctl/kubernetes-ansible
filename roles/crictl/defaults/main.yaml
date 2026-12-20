@@ -8,6 +8,7 @@ crictl_config_file: crictl.yaml
 crictl_bin_url: "https://github.com/kubernetes-sigs/cri-tools/releases/download/{{ crictl_version }}/crictl-{{ crictl_version }}-linux-{{ crictl_arch }}.tar.gz"
 crictl_bin_url_checksum: "sha256:https://github.com/kubernetes-sigs/cri-tools/releases/download/{{ crictl_version }}/crictl-{{ crictl_version }}-linux-{{ crictl_arch }}.tar.gz.sha256"
 
+crictl_runtime: "{{ 'containerd' if containerd_install | bool else 'crio' if crio_install | bool else 'containerd' }}"
 crictl_runtime_endpoints:
   containerd:
     runtime: unix:///run/containerd/containerd.sock

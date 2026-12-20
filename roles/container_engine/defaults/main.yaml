@@ -1,14 +1,7 @@
 ---
 
-container_engine_install:
-  - containerd
-
-container_engine_install_options:
-  - containerd
-  - gvisor
-  - crio
-
 # containerd
+containerd_install: true
 containerd_install_method: bin
 containerd_install_method_available:
   - bin
@@ -32,6 +25,7 @@ containerd_apt_gpg_url: https://download.docker.com/linux/debian/gpg
 containerd_apt_source: https://download.docker.com/linux/debian
 
 # gVisor
+gvisor_install: true
 gvisor_install_method: bin
 gvisor_install_method_available:
   - bin
@@ -52,6 +46,7 @@ gvisor_apt_gpg_url: "https://gvisor.dev/archive.key"
 gvisor_apt_source: "https://storage.googleapis.com/gvisor/releases"
 
 # cri-o
+crio_install: false
 crio_install_method: apt
 crio_install_method_available:
   - apt

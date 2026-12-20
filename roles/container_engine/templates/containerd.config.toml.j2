@@ -88,7 +88,7 @@ imports = ['/etc/containerd/conf.d/*.toml']
             ShimCgroup = ''
             SystemdCgroup = false
 
-{% if 'gvisor' in container_engine_install %}
+{% if gvisor_install %}
         [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runsc]
           runtime_type = 'io.containerd.runsc.v1'
 {% endif %}

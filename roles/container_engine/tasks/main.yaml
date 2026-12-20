@@ -1,9 +1,16 @@
 ---
 
-- name: container_engine | Install selected container runtime
-  ansible.builtin.include_tasks: "{{ item }}.yaml"
-  loop: "{{ container_engine_install }}"
-  when: item in container_engine_install_options
+- name: container_engine | Install containerd
+  ansible.builtin.include_tasks: containerd.yaml
+  when: containerd_install
+
+- name: container_engine | Install crio
+  ansible.builtin.include_tasks: crio.yaml
+  when: crio_install
+
+- name: container_engine | Install gvisor
+  ansible.builtin.include_tasks: gvisor.yaml
+  when: gvisor_install
 
 - name: container_engine | Execute crictl role
   ansible.builtin.import_role:

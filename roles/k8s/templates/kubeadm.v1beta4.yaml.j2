@@ -17,6 +17,7 @@ nodeRegistration:
 {% else %}
   taints: []
 {% endif %}
+  criSocket: {{ kubeadm_cri_socket }}
 localAPIEndpoint:
     advertiseAddress: {{ ansible_facts['default_ipv4']['address'] }}
     bindPort: {{ kubeadm_localapiendpoint_advertiseaddress }}

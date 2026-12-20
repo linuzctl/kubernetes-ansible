@@ -12,10 +12,9 @@ kubernetes_cidr_service: 10.43.0.0/16
 # kube_vip_interface: "eth0" (default)
 
 ## Container runtime to install.
-# container_engine_install:
-#   - containerd (default)
-#   - gvisor
-#   - crio
+# containerd_install: true (default)
+# crio_install: false
+# gvisor_install: false
 
 ## Install crictl
 # crictl_install: true (default)
