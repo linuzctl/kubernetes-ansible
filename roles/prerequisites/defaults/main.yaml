@@ -32,4 +32,5 @@ sysctl_inotify_max_user_instances: 16384
 kubernetes_server: "{{ kubernetes_cluster_name }}.{{ kubernetes_dns_domain }}"
 kubernetes_server_ip: ""
 
+ipv4_enabled: true
 ipv6_enabled: false

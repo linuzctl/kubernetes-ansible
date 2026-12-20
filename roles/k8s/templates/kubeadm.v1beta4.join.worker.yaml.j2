@@ -6,7 +6,16 @@ nodeRegistration:
   name: {{ kube_override_hostname | default(inventory_hostname) }}
   kubeletExtraArgs:
     - name: node-ip
-      value: {{ ansible_facts['default_ipv4']['address'] }}
+      value: >-
+        {% set node_ips = [] -%}
+        {% if ipv4_enabled | bool -%}
+        {% set _ = node_ips.append(ansible_facts['default_ipv4']['address']) -%}
+        {% endif -%}
+        {% if ipv6_enabled | bool -%}
+        {% set _ = node_ips.append(ansible_facts['default_ipv6']['address']) -%}
+        {% endif -%}
+        {{ node_ips | join(',') }}
+  criSocket: {{ kubeadm_cri_socket }}
 discovery:
   bootstrapToken:
     apiServerEndpoint: {{ kubeadm_controlplaneendpoint }}

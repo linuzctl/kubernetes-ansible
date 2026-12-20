@@ -19,8 +19,12 @@ nodeRegistration:
 {% endif %}
   criSocket: {{ kubeadm_cri_socket }}
 localAPIEndpoint:
-    advertiseAddress: {{ ansible_facts['default_ipv4']['address'] }}
-    bindPort: {{ kubeadm_localapiendpoint_advertiseaddress }}
+{% if ipv4_enabled | bool %}
+  advertiseAddress: "{{ ansible_facts['default_ipv4']['address'] }}"
+{% elif ipv6_enabled | bool %}
+  advertiseAddress: "{{ ansible_facts['default_ipv6']['address'] }}"
+{% endif %}
+  bindPort: {{ kubeadm_localapiendpoint_advertiseaddress }}
 ---
 apiVersion: kubeadm.k8s.io/v1beta4
 kind: ClusterConfiguration
@@ -29,6 +33,7 @@ etcd:
     dataDir: {{ kubeadm_etdc_local_datadir }}
 networking:
   dnsDomain: {{ kubeadm_networking_dnsdomain }}
+  podSubnet: {{ kubeadm_networking_podsubnet }}
   serviceSubnet: {{ kubeadm_networking_servicesubnet }}
 kubernetesVersion: {{ kubeadm_kubernetesversion }}
 controlPlaneEndpoint: {{ kubeadm_controlplaneendpoint }}

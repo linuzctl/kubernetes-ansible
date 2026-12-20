@@ -26,3 +26,6 @@ kubeadm_clustername: "{{ kubernetes_cluster_name }}"
 kubeadm_encryptionalgorithm: RSA-4096
 kubeadm_certificatevalidityperiod: "8760h"
 kubeadm_cacertificatevalidityperiod: "87600h"
+
+ipv4_enabled: true
+ipv6_enabled: false

@@ -30,6 +30,7 @@
     sysctl_file: "{{ sysctl_k8s_file }}"
     state: present
     reload: true
+  when: ipv4_enabled
 
 - name: prerequisites | Enable network filter v6
   ansible.posix.sysctl:
@@ -49,10 +50,11 @@
     sysctl_file: "{{ sysctl_k8s_file }}"
     state: present
     reload: true
+  when: ipv4_enabled
 
 - name: prerequisites | Enable ip_forward v6
   ansible.posix.sysctl:
-    name: net.ipv6.ip_forward
+    name: net.ipv6.conf.all.forwarding
     value: 1
     sysctl_set: true
     sysctl_file: "{{ sysctl_k8s_file }}"
